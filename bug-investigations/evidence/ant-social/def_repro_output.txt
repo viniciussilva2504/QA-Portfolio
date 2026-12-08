@@ -1,0 +1,21 @@
+Ran 4 tests in 2.924s
+OK
+DEF-001 POST /antisocial/v1/auth/jwt/token/ -> 404
+DEF-001 POST /antisocial/v1/auth/jwt/refresh/ -> 404
+DEF-001 POST /auth/jwt/token/ -> 404
+DEF-001 POST /auth/jwt/refresh/ -> 404
+DEF-001 POST /api-token-auth/ -> 200 keys: ['token']
+DEF-001 POST /antisocial/v1/login/ -> 200 keys: ['token', 'user_id', 'username']
+DEF-002 ana follows nobody; feed authors -> 200 ['ana', 'bruno', 'carla'] count 3
+DEF-002 follows of ana: 0
+DEF-003 PATCH as owner ana -> 403
+DEF-003 DELETE as owner ana -> 403
+DEF-003 PATCH as intruder bruno -> 403
+DEF-003 DELETE as intruder bruno -> 403
+DEF-003 book still exists: True title: Dom Casmurro
+DEF-004 create trade -> 201 {'id': 1, 'book': 1, 'book_title': 'Dom Casmurro', 'book_owner_username': 'ana', 'requester_username': 'bruno', 'offered_book': '2', 'message': 'troca?', 'status': 'pending', 'created_at': '2026-12-08T19:24:36.296411Z', 'updated_at': '2026-12-08T19:24:36.296425Z'}
+DEF-004 accept as bruno (requester) -> 403
+DEF-004 accept as ana (owner) -> 200 accepted
+DEF-004 book.is_available after accept: True
+DEF-004 public list contains book: True
+DEF-004 new trade request by carla on already-accepted book -> 201
